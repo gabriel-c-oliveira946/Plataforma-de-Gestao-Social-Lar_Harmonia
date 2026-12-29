@@ -68,6 +68,7 @@ begin
 end $seed$;
 
 -- Atualiza a cópia usada pelo reset diário (demo_seed.restaurar)
+create schema if not exists demo_seed;
 drop table if exists demo_seed.voluntarios;
 create table demo_seed.voluntarios as table public.voluntarios;
 alter table demo_seed.voluntarios enable row level security;

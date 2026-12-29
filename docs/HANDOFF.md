@@ -11,7 +11,7 @@
 - **Dados:** os dois bancos (oficial e demo) têm **somente dados fictícios**. A migração dos dados reais será feita pelo Robson (TI da ONG), que trabalha presencialmente às segundas.
 - **Dois ambientes:**
   - **Oficial:** projeto Supabase próprio, deploy na Vercel (`plataforma-de-gestao-social-lar-harmonia`).
-  - **Demo (portfólio):** outro projeto Supabase e outro deploy na Vercel (`lar-harmonia-demo`). O login `visitante` é admin, mas está protegido e os dados são resetados todo dia.
+  - **Demo (portfólio):** outro projeto Supabase e outro deploy na Vercel (`lar-harmonia-demo`). O login `visitante` é admin, mas está protegido e os dados são resetados todo dia. Para recriá-la num projeto Supabase novo, veja `docs/MIGRAR_DEMO.md` (a demo original ficou pausada em 12/2026).
 
 ## 2. Stack e arquitetura
 

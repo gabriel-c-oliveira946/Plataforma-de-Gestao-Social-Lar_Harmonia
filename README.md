@@ -88,6 +88,8 @@ Cadastro de membros da equipe:
 
 Projeto de demonstração: rode também `supabase/demo/protecao_demo.sql` (protege a conta pública `visitante` e restaura os dados de exemplo diariamente) e `supabase/demo/voluntarios_demo.sql` (tabela de voluntários com dados fictícios).
 
+Para recriar a demo do zero num projeto Supabase novo (tabelas base, dados fictícios, visitante e variáveis da Vercel), siga [`docs/MIGRAR_DEMO.md`](docs/MIGRAR_DEMO.md).
+
 Sem as variáveis `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY`, o app roda em **modo local** com dados de exemplo no navegador (apenas para desenvolvimento).
 
 ---
