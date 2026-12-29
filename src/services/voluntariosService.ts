@@ -156,12 +156,13 @@ export const voluntariosService = {
 
   // 1b. Resumo leve para cruzar pessoas por CPF
   async listarResumos(): Promise<
-    { id: string; nome_completo: string; cpf?: string | null; data_nascimento?: string | null; telefone?: string | null; celular?: string | null; email?: string | null; endereco?: string | null }[]
+    Record<string, any>[]
   > {
     if (MODO_LOCAL) return getStoredVoluntarios();
-    const { data, error } = await supabase
-      .from('voluntarios')
-      .select('id, nome_completo, cpf, data_nascimento, telefone, celular, email, endereco');
+    // '*' de propósito: a tabela do projeto oficial não segue exatamente os
+    // nomes de coluna do app (ex.: não tem nome_completo). A tabela de
+    // voluntários não guarda fotos, então a consulta continua leve.
+    const { data, error } = await supabase.from('voluntarios').select('*');
     if (error) throw erroSupabase('consultar os voluntários', error);
     return data || [];
   },

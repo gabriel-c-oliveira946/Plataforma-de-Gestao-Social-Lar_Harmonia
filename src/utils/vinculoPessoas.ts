@@ -45,7 +45,7 @@ async function buscar(origem: OrigemPessoa): Promise<ResumoPessoa[]> {
   const lista = await voluntariosService.listarResumos();
   return lista.map((v) => ({
     id: v.id,
-    nome: v.nome_completo,
+    nome: v.nome_completo || v.nome || 'Voluntário(a)',
     cpf: cpfDigitos(v.cpf),
     data_nascimento: v.data_nascimento || null,
     telefone: v.celular || v.telefone || null,
