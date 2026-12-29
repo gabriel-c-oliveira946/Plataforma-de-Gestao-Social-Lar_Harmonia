@@ -69,6 +69,7 @@
 | `20261112_04_voluntarios_hierarquia.sql` | Recepção não edita voluntários | rodado | não se aplica* |
 | `20261113_05_sexo_programas.sql` | Colunas `sexo` e `programas` (+ `membros_familia`) | rodado | rodado |
 | `20261113_06_colunas_assistidos.sql` | Garante todas as colunas que o cadastro grava | rodado | rodado |
+| `20261229_07_voluntarios_colunas.sql` | Renomeia `nome`→`nome_completo`, `formacao`→`profissao_formacao`, `atividades_apoio`→`projeto_atividade`, `horario_turno`→`turno_horario` e cria `status`, `updated_at`, `criado_por`, `atualizado_por` | **pendente** | não se aplica (já criada no formato certo) |
 | `demo/protecao_demo.sql` | Protege o `visitante` e cria o reset diário (pg_cron 06:00 UTC) | não | rodado |
 | `demo/voluntarios_demo.sql` | Cria a tabela `voluntarios` com dados fictícios | não | rodado |
 
@@ -77,7 +78,7 @@
 > O script 06 corrigiu um erro real no oficial ("Could not find the 'quantidade_filhos' column"). Se aparecer outro erro de coluna ausente, rode o 06 de novo: ele pode ser rodado mais de uma vez sem problema.
 
 **Configuração do Supabase oficial (confirmada em 13/11/2026):**
-- Edge Function `criar-membro` publicada.
+- Edge Function `criar-membro` publicada. Em 29/12/2026 ela tinha sumido do projeto (404) e foi republicada; testada: preflight 200 e chamada sem login recusada (401).
 - Cadastro público desligado (*Allow new users to sign up* = off). Novas contas só são criadas pela Diretoria, na tela de equipe.
 
 ### Permissões (garantidas pelo banco)

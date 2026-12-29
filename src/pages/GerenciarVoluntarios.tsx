@@ -566,7 +566,7 @@ export default function GerenciarVoluntarios() {
                     <div className="flex items-start justify-between gap-3 mb-3">
                       <div className="flex items-center gap-3">
                         <div className="w-11 h-11 rounded-full bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 flex items-center justify-center font-bold text-sm shrink-0 font-heading border border-indigo-200 dark:border-indigo-800">
-                          {vol.nome_completo.charAt(0).toUpperCase()}
+                          {(vol.nome_completo || '?').charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
                           <h3
@@ -1128,7 +1128,7 @@ export default function GerenciarVoluntarios() {
             <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-black text-xl font-heading shadow-md">
-                  {viewingVoluntario.nome_completo.charAt(0).toUpperCase()}
+                  {(viewingVoluntario.nome_completo || '?').charAt(0).toUpperCase()}
                 </div>
                 <div>
                   <h2 className="text-lg font-bold font-heading text-slate-900 dark:text-white">

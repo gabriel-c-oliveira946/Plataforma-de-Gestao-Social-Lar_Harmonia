@@ -140,6 +140,15 @@ function erroSupabase(acao: string, error: { message?: string } | null): Error {
  * qualquer falha é repassada para a tela. O armazenamento local (com dados
  * de exemplo) é usado apenas em MODO_LOCAL (desenvolvimento).
  */
+/** Campos de data vazios vão como null: o banco recusa '' em colunas do tipo date. */
+function semDatasVazias<T extends Record<string, any>>(registro: T): T {
+  const copia: Record<string, any> = { ...registro };
+  for (const campo of ['data_nascimento', 'data_admissao']) {
+    if (campo in copia && (copia[campo] === '' || copia[campo] === undefined)) copia[campo] = null;
+  }
+  return copia as T;
+}
+
 export const voluntariosService = {
   // 1. Buscar todos os voluntários
   async getAll(): Promise<Voluntario[]> {
@@ -187,7 +196,7 @@ export const voluntariosService = {
       return fullRecord;
     }
 
-    const supabasePayload: Record<string, any> = { ...fullRecord };
+    const supabasePayload: Record<string, any> = semDatasVazias({ ...fullRecord });
     if (!isProvidedIdValid) delete supabasePayload.id;
 
     const { data, error } = await supabase.from('voluntarios').insert([supabasePayload]).select();
@@ -217,7 +226,7 @@ export const voluntariosService = {
 
     const { data, error } = await supabase
       .from('voluntarios')
-      .update({ ...updates, updated_at: nowIso })
+      .update(semDatasVazias({ ...updates, updated_at: nowIso }))
       .eq('id', id)
       .select();
 
