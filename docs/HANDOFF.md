@@ -69,7 +69,7 @@
 | `20261112_04_voluntarios_hierarquia.sql` | Recepção não edita voluntários | rodado | não se aplica* |
 | `20261113_05_sexo_programas.sql` | Colunas `sexo` e `programas` (+ `membros_familia`) | rodado | rodado |
 | `20261113_06_colunas_assistidos.sql` | Garante todas as colunas que o cadastro grava | rodado | rodado |
-| `20261229_07_voluntarios_colunas.sql` | Renomeia `nome`→`nome_completo`, `formacao`→`profissao_formacao`, `atividades_apoio`→`projeto_atividade`, `horario_turno`→`turno_horario` e cria `status`, `updated_at`, `criado_por`, `atualizado_por` | **pendente** | não se aplica (já criada no formato certo) |
+| `20261229_07_voluntarios_colunas.sql` | Renomeia `nome`→`nome_completo`, `formacao`→`profissao_formacao`, `atividades_apoio`→`projeto_atividade`, `horario_turno`→`turno_horario` e cria `status`, `updated_at`, `criado_por`, `atualizado_por` | rodado (29/12/2026) | não se aplica (já criada no formato certo) |
 | `demo/protecao_demo.sql` | Protege o `visitante` e cria o reset diário (pg_cron 06:00 UTC) | não | rodado |
 | `demo/voluntarios_demo.sql` | Cria a tabela `voluntarios` com dados fictícios | não | rodado |
 
