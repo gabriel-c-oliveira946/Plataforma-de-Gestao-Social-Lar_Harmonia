@@ -99,7 +99,14 @@ export default function Login() {
       const { data: authData } = await supabase.auth.getUser();
       const authenticatedUser = authData?.user;
       if (!authenticatedUser) {
-        setError('Não foi possível carregar a sessão autenticada.');
+        // A sessão pode ter sido encerrada pelo AuthContext logo após o login
+        // (ex.: conta sem perfil na equipe). Nesse caso, mostra o motivo dele.
+        let aviso: string | null = null;
+        try {
+          aviso = sessionStorage.getItem('lar_harmonia_login_aviso');
+          if (aviso) sessionStorage.removeItem('lar_harmonia_login_aviso');
+        } catch {}
+        setError(aviso || 'Não foi possível carregar a sessão autenticada.');
         return;
       }
 
